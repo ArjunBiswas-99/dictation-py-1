@@ -87,6 +87,9 @@ python main.py
 
 ### Using the Application
 
+<img width="901" height="731" alt="image" src="https://github.com/user-attachments/assets/f412d770-4893-43db-8b20-e5d0296a99fd" />
+
+
 1. **Select Language**: Choose your preferred language from the dropdown menu at the top
 2. **Start Recording**: Click the "▶ Start Recording" button
 3. **Speak**: Speak clearly into your microphone. The application will:
