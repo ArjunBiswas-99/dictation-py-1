@@ -438,13 +438,6 @@ Potential improvements for future versions:
 
 This project is provided as-is for educational and personal use.
 
-## 🤝 Contributing
-
-This is a demonstration project following SOLID principles. Feel free to:
-- Use it as a learning resource
-- Extend it with new features
-- Improve the code following SOLID principles
-- Report issues or suggest improvements
 
 ## 📞 Support
 
@@ -465,5 +458,3 @@ This project demonstrates:
 - **Code Documentation** standards
 
 ---
-
-**Built with ❤️ following SOLID Principles**
