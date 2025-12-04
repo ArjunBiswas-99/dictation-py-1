@@ -5,7 +5,7 @@ This module handles audio recording from the microphone.
 It encapsulates all microphone-related operations and error handling.
 
 SOLID Principles:
-- Single Responsibility: Audio recording and microphone management only
+- Responsibility: Audio recording and microphone management only
 - Open/Closed: Can be extended with new recording methods without modifying existing code
 """
 from typing import Optional, Tuple
@@ -16,7 +16,7 @@ class AudioRecorder:
     """
     Handles audio recording from microphone.
     
-    Single Responsibility: Audio recording and microphone management only.
+    Responsibility: Audio recording and microphone management only.
     
     This class is responsible for:
     - Checking microphone availability
@@ -38,7 +38,7 @@ class AudioRecorder:
         """
         Initialize audio recorder with configuration.
         
-        Single Responsibility: Initialization only.
+        Responsibility: Initialization only.
         
         Args:
             sample_rate: Audio sample rate in Hz (default: 16000).
@@ -55,7 +55,7 @@ class AudioRecorder:
         """
         Check if microphone hardware is available on the system.
         
-        Single Responsibility: Microphone availability check only.
+        Responsibility: Microphone availability check only.
         
         Returns:
             True if at least one microphone is detected, False otherwise.
@@ -76,7 +76,7 @@ class AudioRecorder:
         """
         Test if microphone can be opened and used.
         
-        Single Responsibility: Microphone functionality testing only.
+        Responsibility: Microphone functionality testing only.
         
         This method performs a complete test:
         1. Checks if microphones are listed
@@ -115,7 +115,7 @@ class AudioRecorder:
         """
         Check if microphones can be listed.
         
-        Single Responsibility: Microphone listing check only.
+        Responsibility: Microphone listing check only.
         
         Returns:
             True if microphones can be listed, False otherwise.
@@ -133,7 +133,7 @@ class AudioRecorder:
         """
         Create a microphone instance.
         
-        Single Responsibility: Microphone instance creation only.
+        Responsibility: Microphone instance creation only.
         
         Tries multiple strategies:
         1. Auto-detect microphone (no device_index)
@@ -156,7 +156,7 @@ class AudioRecorder:
         """
         Test if microphone context can be opened.
         
-        Single Responsibility: Context testing only.
+        Responsibility: Context testing only.
         
         Args:
             mic: Microphone instance to test.
@@ -184,7 +184,7 @@ class AudioRecorder:
         """
         Record audio from microphone.
         
-        Single Responsibility: Audio recording only.
+        Responsibility: Audio recording only.
         
         This method handles the complete recording process:
         1. Validates microphone availability
@@ -248,7 +248,7 @@ class AudioRecorder:
         """
         Validate that microphones are available.
         
-        Single Responsibility: Availability validation only.
+        Responsibility: Availability validation only.
         
         Raises:
             RuntimeError: If no microphones are found or cannot be accessed.
@@ -264,7 +264,7 @@ class AudioRecorder:
         """
         Create a speech recognizer with optimal settings.
         
-        Single Responsibility: Recognizer creation only.
+        Responsibility: Recognizer creation only.
         
         Returns:
             Configured Recognizer instance.
@@ -279,7 +279,7 @@ class AudioRecorder:
         """
         Create microphone instance for recording.
         
-        Single Responsibility: Microphone creation only.
+        Responsibility: Microphone creation only.
         
         Returns:
             Microphone instance.
@@ -307,7 +307,7 @@ class AudioRecorder:
         """
         Perform the actual audio recording.
         
-        Single Responsibility: Recording execution only.
+        Responsibility: Recording execution only.
         
         Args:
             recognizer: Configured Recognizer instance.
@@ -391,7 +391,7 @@ class AudioRecorder:
         """
         Record audio data using the appropriate method.
         
-        Single Responsibility: Audio data capture only.
+        Responsibility: Audio data capture only.
         
         Args:
             recognizer: Recognizer instance to use.

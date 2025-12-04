@@ -4,7 +4,7 @@ Main Entry Point for Voice to Text Dictation Application.
 This module serves as the application entry point and handles initialization
 and error handling at the top level.
 
-Single Responsibility: Application bootstrap and error handling only.
+Responsibility: Application bootstrap and error handling only.
 """
 import tkinter as tk
 import sys
@@ -16,7 +16,7 @@ def _setup_environment() -> None:
     """
     Configure the Python environment for the application.
     
-    Single Responsibility: Environment configuration only.
+    Responsibility: Environment configuration only.
     
     Raises:
         SystemExit: If environment setup fails critically.
@@ -30,7 +30,7 @@ def _handle_application_error(error: Exception) -> NoReturn:
     """
     Handle fatal application errors and exit gracefully.
     
-    Single Responsibility: Error reporting and cleanup only.
+    Responsibility: Error reporting and cleanup only.
     
     Args:
         error: The exception that caused the fatal error.
@@ -48,7 +48,7 @@ def main() -> None:
     """
     Main entry point for the Voice to Text Dictation Application.
     
-    Single Responsibility: Application initialization and main loop execution.
+    Responsibility: Application initialization and main loop execution.
     
     This function:
     1. Sets up the environment

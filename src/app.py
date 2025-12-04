@@ -5,7 +5,7 @@ This module coordinates all components of the dictation application.
 It follows the Dependency Inversion Principle by depending on abstractions.
 
 SOLID Principles:
-- Single Responsibility: Application orchestration only
+- Responsibility: Application orchestration only
 - Dependency Inversion: Depends on ISpeechRecognizer abstraction, not concrete implementations
 - Open/Closed: Can be extended with new recognizers without modifying this class
 """
@@ -25,7 +25,7 @@ class DictationApp:
     """
     Main application coordinator.
     
-    Single Responsibility: Application orchestration and component coordination only.
+    Responsibility: Application orchestration and component coordination only.
     
     This class is responsible for:
     - Initializing all components
@@ -53,7 +53,7 @@ class DictationApp:
         """
         Initialize the dictation application.
         
-        Single Responsibility: Component initialization only.
+        Responsibility: Component initialization only.
         
         Args:
             root: Tkinter root window for the application.
@@ -78,7 +78,7 @@ class DictationApp:
         """
         Setup GUI callbacks and initial state.
         
-        Single Responsibility: GUI initialization only.
+        Responsibility: GUI initialization only.
         
         This method:
         1. Populates language dropdown
@@ -101,7 +101,7 @@ class DictationApp:
         """
         Calibrate microphone for ambient noise.
         
-        Single Responsibility: Microphone calibration only.
+        Responsibility: Microphone calibration only.
         
         Note:
             Currently disabled to avoid microphone context manager conflicts.
@@ -114,7 +114,7 @@ class DictationApp:
         """
         Check if required components are available.
         
-        Single Responsibility: Component availability checking only.
+        Responsibility: Component availability checking only.
         
         This method:
         1. Checks microphone availability
@@ -152,7 +152,7 @@ class DictationApp:
         """
         Handle language selection change from GUI.
         
-        Single Responsibility: Language change handling only.
+        Responsibility: Language change handling only.
         
         Args:
             language_code: New language code selected by user.
@@ -165,7 +165,7 @@ class DictationApp:
         """
         Start voice recording and recognition process.
         
-        Single Responsibility: Recording start coordination only.
+        Responsibility: Recording start coordination only.
         
         This method:
         1. Validates that recording is not already in progress
@@ -194,7 +194,7 @@ class DictationApp:
         """
         Stop recording process (called from UI).
         
-        Single Responsibility: Recording stop coordination only.
+        Responsibility: Recording stop coordination only.
         
         This method is called when user clicks the stop button.
         It updates state and lets the recording loop handle cleanup.
@@ -206,7 +206,7 @@ class DictationApp:
         """
         Main recording loop running in separate thread.
         
-        Single Responsibility: Recording loop coordination only.
+        Responsibility: Recording loop coordination only.
         
         This method continuously:
         1. Records audio from microphone
@@ -238,7 +238,7 @@ class DictationApp:
         """
         Process a single recording cycle.
         
-        Single Responsibility: Single cycle processing only.
+        Responsibility: Single cycle processing only.
         
         A cycle consists of:
         1. Listening for audio
@@ -280,7 +280,7 @@ class DictationApp:
         """
         Update GUI status to show listening state.
         
-        Single Responsibility: Status update only.
+        Responsibility: Status update only.
         """
         self.root.after(0, lambda: self.gui.update_status(
             "Listening...",
@@ -291,7 +291,7 @@ class DictationApp:
         """
         Process recorded audio and recognize speech.
         
-        Single Responsibility: Audio processing coordination only.
+        Responsibility: Audio processing coordination only.
         
         Args:
             audio: AudioData object containing recorded audio.
@@ -320,7 +320,7 @@ class DictationApp:
         """
         Update GUI status to show processing state.
         
-        Single Responsibility: Status update only.
+        Responsibility: Status update only.
         """
         self.root.after(0, lambda: self.gui.update_status(
             "Processing...",
@@ -331,7 +331,7 @@ class DictationApp:
         """
         Recognize speech from audio data.
         
-        Single Responsibility: Speech recognition coordination only.
+        Responsibility: Speech recognition coordination only.
         
         Args:
             audio: AudioData object to recognize.
@@ -352,7 +352,7 @@ class DictationApp:
         """
         Handle successful speech recognition.
         
-        Single Responsibility: Success handling only.
+        Responsibility: Success handling only.
         
         Args:
             text: Recognized text to display.
@@ -371,7 +371,7 @@ class DictationApp:
         """
         Handle case when no speech is detected.
         
-        Single Responsibility: No-speech handling only.
+        Responsibility: No-speech handling only.
         """
         print("WARNING: Recognition returned None - speech may be unintelligible or too quiet")
         
@@ -388,7 +388,7 @@ class DictationApp:
         """
         Handle case when no audio is captured.
         
-        Single Responsibility: No-audio handling only.
+        Responsibility: No-audio handling only.
         """
         print("No audio captured - timeout or silence detected")
         # Continue listening - no action needed
@@ -397,7 +397,7 @@ class DictationApp:
         """
         Handle case when recording is stopped by user.
         
-        Single Responsibility: Stop handling only.
+        Responsibility: Stop handling only.
         """
         print("Recording stopped by user")
         # Loop will exit due to stop_recording flag
@@ -406,7 +406,7 @@ class DictationApp:
         """
         Handle recording errors (microphone issues).
         
-        Single Responsibility: Error handling only.
+        Responsibility: Error handling only.
         
         Args:
             error_msg: Error message to display.
@@ -419,7 +419,7 @@ class DictationApp:
         """
         Handle unexpected errors in recording loop.
         
-        Single Responsibility: Error handling only.
+        Responsibility: Error handling only.
         
         Args:
             error_msg: Error message to log.
@@ -435,7 +435,7 @@ class DictationApp:
         """
         Handle speech recognition errors.
         
-        Single Responsibility: Recognition error handling only.
+        Responsibility: Recognition error handling only.
         
         Args:
             error_msg: Error message to display.
@@ -451,7 +451,7 @@ class DictationApp:
         """
         Handle connection errors (network issues).
         
-        Single Responsibility: Connection error handling only.
+        Responsibility: Connection error handling only.
         
         Args:
             error_msg: Error message to display.
@@ -465,7 +465,7 @@ class DictationApp:
         """
         Cleanup recording state when loop exits.
         
-        Single Responsibility: State cleanup only.
+        Responsibility: State cleanup only.
         """
         self.root.after(0, lambda: self.gui.set_recording_state(False))
     
@@ -473,7 +473,7 @@ class DictationApp:
         """
         Start the application main event loop.
         
-        Single Responsibility: Application execution only.
+        Responsibility: Application execution only.
         
         This method starts the Tkinter event loop, which handles all
         GUI events and keeps the application running until the window

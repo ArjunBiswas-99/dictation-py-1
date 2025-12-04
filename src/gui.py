@@ -5,7 +5,7 @@ This module handles all user interface components for the dictation application.
 It follows the Single Responsibility Principle by separating UI concerns.
 
 SOLID Principles:
-- Single Responsibility: GUI presentation and user interaction only
+- Responsibility: GUI presentation and user interaction only
 - Open/Closed: Can be extended with new UI components without modifying existing code
 """
 import tkinter as tk
@@ -17,7 +17,7 @@ class DictationGUI:
     """
     Main GUI for the dictation application.
     
-    Single Responsibility: GUI presentation and user interaction handling only.
+    Responsibility: GUI presentation and user interaction handling only.
     
     This class is responsible for:
     - Creating and managing all UI widgets
@@ -60,7 +60,7 @@ class DictationGUI:
         """
         Initialize GUI components.
         
-        Single Responsibility: GUI initialization only.
+        Responsibility: GUI initialization only.
         
         Args:
             root: Tkinter root window instance.
@@ -94,7 +94,7 @@ class DictationGUI:
         """
         Configure root window properties.
         
-        Single Responsibility: Window configuration only.
+        Responsibility: Window configuration only.
         """
         self.root.title(self.WINDOW_TITLE)
         self.root.geometry(self.WINDOW_SIZE)
@@ -105,7 +105,7 @@ class DictationGUI:
         """
         Setup ttk widget styles.
         
-        Single Responsibility: Style configuration only.
+        Responsibility: Style configuration only.
         
         Configures modern, professional styles for:
         - Primary buttons (Start Recording)
@@ -126,7 +126,7 @@ class DictationGUI:
         """
         Configure button styles.
         
-        Single Responsibility: Button style configuration only.
+        Responsibility: Button style configuration only.
         
         Args:
             style: ttk.Style instance to configure.
@@ -172,7 +172,7 @@ class DictationGUI:
         """
         Configure combobox style.
         
-        Single Responsibility: Combobox style configuration only.
+        Responsibility: Combobox style configuration only.
         
         Args:
             style: ttk.Style instance to configure.
@@ -191,7 +191,7 @@ class DictationGUI:
         """
         Create all GUI widgets.
         
-        Single Responsibility: Widget creation only.
+        Responsibility: Widget creation only.
         
         This method creates all UI components but does not lay them out.
         Widgets are organized into logical sections:
@@ -207,7 +207,7 @@ class DictationGUI:
         """
         Create header section widgets.
         
-        Single Responsibility: Header widget creation only.
+        Responsibility: Header widget creation only.
         """
         self.header_frame = tk.Frame(
             self.root,
@@ -240,7 +240,7 @@ class DictationGUI:
         """
         Create main content area widgets.
         
-        Single Responsibility: Main content widget creation only.
+        Responsibility: Main content widget creation only.
         
         Creates:
         - Shadow frame for card effect
@@ -278,7 +278,7 @@ class DictationGUI:
         """
         Create language selection section.
         
-        Single Responsibility: Language selector widget creation only.
+        Responsibility: Language selector widget creation only.
         """
         self.language_section = tk.Frame(
             self.main_frame,
@@ -321,7 +321,7 @@ class DictationGUI:
         """
         Create control buttons section.
         
-        Single Responsibility: Control button widget creation only.
+        Responsibility: Control button widget creation only.
         """
         self.control_section = tk.Frame(
             self.main_frame,
@@ -360,7 +360,7 @@ class DictationGUI:
         """
         Create status indicator section.
         
-        Single Responsibility: Status widget creation only.
+        Responsibility: Status widget creation only.
         """
         self.status_section = tk.Frame(
             self.main_frame,
@@ -393,7 +393,7 @@ class DictationGUI:
         """
         Create text area section.
         
-        Single Responsibility: Text area widget creation only.
+        Responsibility: Text area widget creation only.
         """
         self.text_section = tk.Frame(
             self.main_frame,
@@ -451,7 +451,7 @@ class DictationGUI:
         """
         Create footer section widgets.
         
-        Single Responsibility: Footer widget creation only.
+        Responsibility: Footer widget creation only.
         """
         self.footer_frame = tk.Frame(
             self.root,
@@ -472,7 +472,7 @@ class DictationGUI:
         """
         Layout all widgets in the window.
         
-        Single Responsibility: Widget layout only.
+        Responsibility: Widget layout only.
         
         This method organizes widgets into a hierarchical layout:
         - Header at top
@@ -487,7 +487,7 @@ class DictationGUI:
         """
         Layout header widgets.
         
-        Single Responsibility: Header layout only.
+        Responsibility: Header layout only.
         """
         self.header_frame.pack(fill=tk.X)
         self.title_container.pack()
@@ -498,7 +498,7 @@ class DictationGUI:
         """
         Layout main content widgets.
         
-        Single Responsibility: Main content layout only.
+        Responsibility: Main content layout only.
         """
         self.shadow_frame.pack(fill=tk.BOTH, expand=True, padx=25, pady=(0, 20))
         self.main_frame.pack(fill=tk.BOTH, expand=True)
@@ -535,7 +535,7 @@ class DictationGUI:
         """
         Layout footer widgets.
         
-        Single Responsibility: Footer layout only.
+        Responsibility: Footer layout only.
         """
         self.footer_frame.pack(fill=tk.X)
         self.instructions_label.pack()
@@ -544,7 +544,7 @@ class DictationGUI:
         """
         Set available languages in the language dropdown.
         
-        Single Responsibility: Language dropdown population only.
+        Responsibility: Language dropdown population only.
         
         Args:
             languages: List of (language_code, display_name) tuples.
@@ -566,7 +566,7 @@ class DictationGUI:
         """
         Set callback function for start button click.
         
-        Single Responsibility: Callback registration only.
+        Responsibility: Callback registration only.
         
         Args:
             callback: Function to call when start button is clicked.
@@ -577,7 +577,7 @@ class DictationGUI:
         """
         Set callback function for stop button click.
         
-        Single Responsibility: Callback registration only.
+        Responsibility: Callback registration only.
         
         Args:
             callback: Function to call when stop button is clicked.
@@ -588,7 +588,7 @@ class DictationGUI:
         """
         Set callback function for language selection change.
         
-        Single Responsibility: Callback registration only.
+        Responsibility: Callback registration only.
         
         Args:
             callback: Function to call when language is changed.
@@ -600,7 +600,7 @@ class DictationGUI:
         """
         Handle start button click event.
         
-        Single Responsibility: Event handling only.
+        Responsibility: Event handling only.
         
         Delegates to registered callback if available.
         """
@@ -611,7 +611,7 @@ class DictationGUI:
         """
         Handle stop button click event.
         
-        Single Responsibility: Event handling only.
+        Responsibility: Event handling only.
         
         Delegates to registered callback if available.
         """
@@ -622,7 +622,7 @@ class DictationGUI:
         """
         Handle clear button click event.
         
-        Single Responsibility: Text area clearing only.
+        Responsibility: Text area clearing only.
         
         Clears all text from the text area widget.
         """
@@ -632,7 +632,7 @@ class DictationGUI:
         """
         Handle language selection change event.
         
-        Single Responsibility: Language change event handling only.
+        Responsibility: Language change event handling only.
         
         Args:
             event: Tkinter event object (optional, not used).
@@ -646,7 +646,7 @@ class DictationGUI:
         """
         Get currently selected language code.
         
-        Single Responsibility: Language code retrieval only.
+        Responsibility: Language code retrieval only.
         
         Returns:
             Currently selected language code (e.g., "en-US").
@@ -659,7 +659,7 @@ class DictationGUI:
         """
         Update UI state based on recording status.
         
-        Single Responsibility: Recording state UI update only.
+        Responsibility: Recording state UI update only.
         
         This method updates:
         - Button states (enabled/disabled)
@@ -680,7 +680,7 @@ class DictationGUI:
         """
         Set UI state for active recording.
         
-        Single Responsibility: Recording state UI configuration only.
+        Responsibility: Recording state UI configuration only.
         """
         self.start_button.config(state="disabled")
         self.stop_button.config(state="normal")
@@ -696,7 +696,7 @@ class DictationGUI:
         """
         Set UI state for ready (not recording).
         
-        Single Responsibility: Ready state UI configuration only.
+        Responsibility: Ready state UI configuration only.
         """
         self.start_button.config(state="normal")
         self.stop_button.config(state="disabled")
@@ -712,7 +712,7 @@ class DictationGUI:
         """
         Append text to the text area.
         
-        Single Responsibility: Text area content update only.
+        Responsibility: Text area content update only.
         
         Args:
             text: Text string to append to the text area.
@@ -726,7 +726,7 @@ class DictationGUI:
         """
         Update status label with custom text and color.
         
-        Single Responsibility: Status display update only.
+        Responsibility: Status display update only.
         
         Args:
             status_text: Text to display in status label.
@@ -747,7 +747,7 @@ class DictationGUI:
         """
         Show error message dialog to user.
         
-        Single Responsibility: Error message display only.
+        Responsibility: Error message display only.
         
         Args:
             message: Error message to display in the dialog.
@@ -758,7 +758,7 @@ class DictationGUI:
         """
         Show information message dialog to user.
         
-        Single Responsibility: Info message display only.
+        Responsibility: Info message display only.
         
         Args:
             message: Information message to display in the dialog.

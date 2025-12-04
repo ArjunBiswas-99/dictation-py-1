@@ -6,7 +6,7 @@ It provides a centralized way to access language information and ensures consist
 across the application.
 
 SOLID Principles:
-- Single Responsibility: Manages language codes and names only
+- Responsibility: Manages language codes and names only
 - Open/Closed: Can be extended with new languages without modifying existing code
 """
 from typing import Dict, List, Tuple
@@ -17,7 +17,7 @@ class Language(Enum):
     """
     Language enumeration for type safety.
     
-    Single Responsibility: Defines language constants only.
+    Responsibility: Defines language constants only.
     
     This enum provides type-safe language code constants that can be used
     throughout the application to prevent typos and ensure consistency.
@@ -40,7 +40,7 @@ class LanguageManager:
     """
     Manages language codes and display names.
     
-    Single Responsibility: Language management and lookup only.
+    Responsibility: Language management and lookup only.
     
     This class provides a centralized repository for language information.
     It does not handle language selection UI, recognition, or any other concerns.
@@ -74,7 +74,7 @@ class LanguageManager:
         """
         Get all supported languages as a list of tuples.
         
-        Single Responsibility: Returns language data only.
+        Responsibility: Returns language data only.
         
         Returns:
             List of (language_code, display_name) tuples, sorted by code.
@@ -87,7 +87,7 @@ class LanguageManager:
         """
         Get display name for a given language code.
         
-        Single Responsibility: Language name lookup only.
+        Responsibility: Language name lookup only.
         
         Args:
             language_code: Language code (e.g., 'en-US', 'hi-IN').
@@ -109,7 +109,7 @@ class LanguageManager:
         """
         Check if a language code is supported by the application.
         
-        Single Responsibility: Language validation only.
+        Responsibility: Language validation only.
         
         Args:
             language_code: Language code to validate (e.g., 'en-US').

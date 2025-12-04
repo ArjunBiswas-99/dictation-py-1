@@ -5,7 +5,7 @@ This module defines the interface and implementation for speech recognition.
 It follows Dependency Inversion and Interface Segregation principles.
 
 SOLID Principles:
-- Single Responsibility: Speech recognition only
+- Responsibility: Speech recognition only
 - Open/Closed: New recognizers can be added by implementing ISpeechRecognizer
 - Liskov Substitution: Any ISpeechRecognizer implementation can be substituted
 - Interface Segregation: Small, focused interface
@@ -35,7 +35,7 @@ class ISpeechRecognizer(ABC):
         """
         Recognize speech from audio data.
         
-        Single Responsibility: Speech recognition only.
+        Responsibility: Speech recognition only.
         
         Args:
             audio_data: Audio data object containing recorded speech.
@@ -56,7 +56,7 @@ class ISpeechRecognizer(ABC):
         """
         Check if the speech recognition service is available.
         
-        Single Responsibility: Availability check only.
+        Responsibility: Availability check only.
         
         Returns:
             True if the service is available and ready to use,
@@ -73,7 +73,7 @@ class GoogleSpeechRecognizer(ISpeechRecognizer):
     """
     Google Speech Recognition API implementation.
     
-    Single Responsibility: Google Speech Recognition API integration only.
+    Responsibility: Google Speech Recognition API integration only.
     
     Dependency Inversion: Implements ISpeechRecognizer interface, allowing
     it to be substituted for any other recognizer implementation.
@@ -93,7 +93,7 @@ class GoogleSpeechRecognizer(ISpeechRecognizer):
         """
         Initialize the Google Speech Recognizer.
         
-        Single Responsibility: Recognizer initialization only.
+        Responsibility: Recognizer initialization only.
         
         Sets up the internal speech_recognition Recognizer with optimal
         settings for voice recognition.
@@ -107,7 +107,7 @@ class GoogleSpeechRecognizer(ISpeechRecognizer):
         """
         Recognize speech using Google Speech Recognition API.
         
-        Single Responsibility: Speech recognition only.
+        Responsibility: Speech recognition only.
         
         Args:
             audio_data: Audio data from microphone containing speech.
@@ -159,7 +159,7 @@ class GoogleSpeechRecognizer(ISpeechRecognizer):
         """
         Check if Google Speech Recognition is available.
         
-        Single Responsibility: Availability check only.
+        Responsibility: Availability check only.
         
         Returns:
             True if available. Note: This implementation assumes availability
@@ -179,7 +179,7 @@ class GoogleSpeechRecognizer(ISpeechRecognizer):
         """
         Adjust recognizer sensitivity for ambient noise.
         
-        Single Responsibility: Noise calibration only.
+        Responsibility: Noise calibration only.
         
         This method is optional and not part of the ISpeechRecognizer interface.
         It provides a way to calibrate the recognizer for the current
