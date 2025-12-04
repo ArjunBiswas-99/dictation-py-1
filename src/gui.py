@@ -25,22 +25,28 @@ class DictationGUI:
         self.root.geometry("900x700")
         self.root.resizable(True, True)
         
-        # Professional color scheme
+        # Modern vibrant color scheme
         self.colors = {
-            'primary': '#2563eb',      # Professional blue
-            'primary_dark': '#1e40af',  # Darker blue
-            'success': '#10b981',       # Green
-            'warning': '#f59e0b',       # Orange
+            'primary': '#6366f1',       # Vibrant indigo
+            'primary_dark': '#4f46e5',  # Darker indigo
+            'primary_light': '#818cf8', # Light indigo
+            'success': '#22c55e',       # Bright green
+            'warning': '#f59e0b',       # Amber
             'danger': '#ef4444',       # Red
-            'bg_light': '#f8fafc',      # Light gray background
-            'bg_white': '#ffffff',     # White
-            'text_primary': '#1e293b',  # Dark gray text
+            'accent': '#ec4899',       # Pink accent
+            'bg_gradient_start': '#0f172a', # Dark slate start
+            'bg_gradient_end': '#1e293b',   # Dark slate end
+            'bg_card': '#ffffff',      # White card
+            'bg_card_hover': '#f8fafc', # Light gray hover
+            'text_primary': '#0f172a',  # Dark text
             'text_secondary': '#64748b', # Medium gray text
+            'text_light': '#ffffff',    # White text
             'border': '#e2e8f0',       # Light border
+            'shadow': '#1e293b',       # Shadow color
         }
         
-        # Configure root background
-        self.root.configure(bg=self.colors['bg_light'])
+        # Configure root background with gradient effect
+        self.root.configure(bg=self.colors['bg_gradient_start'])
         
         # State
         self.is_recording = False
@@ -57,52 +63,51 @@ class DictationGUI:
         style = ttk.Style()
         style.theme_use('clam')
         
-        # Configure button styles
+        # Configure modern button styles with vibrant colors
         style.configure('Primary.TButton',
-                       font=('Segoe UI', 11, 'bold'),
-                       padding=(20, 10),
+                       font=('Segoe UI', 12, 'bold'),
+                       padding=(25, 12),
                        background=self.colors['primary'],
-                       foreground='white')
+                       foreground='white',
+                       borderwidth=0,
+                       focuscolor='none')
         style.map('Primary.TButton',
                  background=[('active', self.colors['primary_dark']),
+                           ('pressed', self.colors['primary_light']),
                            ('disabled', '#94a3b8')])
         
         style.configure('Danger.TButton',
-                        font=('Segoe UI', 11, 'bold'),
-                        padding=(20, 10),
+                        font=('Segoe UI', 12, 'bold'),
+                        padding=(25, 12),
                         background=self.colors['danger'],
-                        foreground='white')
+                        foreground='white',
+                        borderwidth=0,
+                        focuscolor='none')
         style.map('Danger.TButton',
                  background=[('active', '#dc2626'),
+                           ('pressed', '#f87171'),
                            ('disabled', '#94a3b8')])
         
         style.configure('Secondary.TButton',
-                        font=('Segoe UI', 10),
-                        padding=(15, 8),
-                        background=self.colors['bg_white'],
-                        foreground=self.colors['text_primary'])
-        
-        # Configure label styles
-        style.configure('Title.TLabel',
-                       font=('Segoe UI', 18, 'bold'),
-                       background=self.colors['bg_light'],
-                       foreground=self.colors['text_primary'])
-        
-        style.configure('Subtitle.TLabel',
-                        font=('Segoe UI', 10),
-                        background=self.colors['bg_light'],
-                        foreground=self.colors['text_secondary'])
-        
-        style.configure('Heading.TLabel',
-                        font=('Segoe UI', 11, 'bold'),
-                        background=self.colors['bg_white'],
-                        foreground=self.colors['text_primary'])
+                        font=('Segoe UI', 11),
+                        padding=(20, 10),
+                        background=self.colors['bg_card'],
+                        foreground=self.colors['text_primary'],
+                        borderwidth=1,
+                        relief='solid')
+        style.map('Secondary.TButton',
+                 background=[('active', self.colors['bg_card_hover'])])
         
         # Configure combobox style
         style.configure('TCombobox',
-                       font=('Segoe UI', 10),
-                       padding=8,
-                       fieldbackground=self.colors['bg_white'])
+                       font=('Segoe UI', 11),
+                       padding=10,
+                       fieldbackground=self.colors['bg_card'],
+                       borderwidth=2,
+                       relief='solid')
+        style.map('TCombobox',
+                 fieldbackground=[('readonly', self.colors['bg_card'])],
+                 bordercolor=[('focus', self.colors['primary'])])
     
     def _create_widgets(self):
         """Create all GUI widgets."""
@@ -363,6 +368,20 @@ class DictationGUI:
         self.text_area.insert(tk.END, text + " ")
         self.text_area.see(tk.END)
         self.root.update_idletasks()
+    
+    def update_status(self, status_text: str, status_color: str = None):
+        """
+        Update status label with custom text and color.
+        
+        Args:
+            status_text: Status text to display
+            status_color: Color for status (optional)
+        """
+        if status_color:
+            self.status_indicator.config(fg=status_color)
+            self.status_label.config(text=status_text, fg=status_color)
+        else:
+            self.status_label.config(text=status_text)
     
     def show_error(self, message: str):
         """

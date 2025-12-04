@@ -128,9 +128,7 @@ class DictationApp:
             while not self.stop_recording:
                 try:
                     # Update status to show we're listening
-                    self.root.after(0, lambda: self.gui.status_label.config(
-                        text="Status: Listening...", foreground="orange"
-                    ))
+                    self.root.after(0, lambda: self.gui.update_status("Listening...", self.gui.colors['warning']))
                     
                     print("Waiting for audio input...")
                     # Record audio - increase timeout to allow longer phrases
@@ -145,9 +143,7 @@ class DictationApp:
                         print(f"Audio sample rate: {audio.sample_rate} Hz")
                         
                         # Update status to show we're processing
-                        self.root.after(0, lambda: self.gui.status_label.config(
-                            text="Status: Processing...", foreground="blue"
-                        ))
+                        self.root.after(0, lambda: self.gui.update_status("Processing...", self.gui.colors['primary']))
                         
                         # Recognize speech
                         try:
@@ -161,18 +157,14 @@ class DictationApp:
                                 # Update GUI in main thread - use a proper closure
                                 def append_to_gui(t):
                                     self.gui.append_text(t)
-                                    self.gui.status_label.config(
-                                        text="Status: Recording...", foreground="red"
-                                    )
+                                    self.gui.update_status("Recording...", self.gui.colors['danger'])
                                 
                                 self.root.after(0, lambda t=text: append_to_gui(t))
                             else:
                                 # Recognition returned None (unintelligible speech or no speech detected)
                                 print("WARNING: Recognition returned None - speech may be unintelligible or too quiet")
                                 # Show feedback to user
-                                self.root.after(0, lambda: self.gui.status_label.config(
-                                    text="Status: No speech detected - try speaking louder", foreground="orange"
-                                ))
+                                self.root.after(0, lambda: self.gui.update_status("No speech detected - try speaking louder", self.gui.colors['warning']))
                                 # Wait a bit before continuing
                                 import time
                                 time.sleep(0.5)
@@ -189,9 +181,7 @@ class DictationApp:
                             error_msg = str(rec_err)
                             print(f"Recognition error: {error_msg}")
                             # Don't break on recognition errors, just log and continue
-                            self.root.after(0, lambda: self.gui.status_label.config(
-                                text="Status: Recognition error - try again", foreground="orange"
-                            ))
+                            self.root.after(0, lambda: self.gui.update_status("Recognition error - try again", self.gui.colors['warning']))
                             import time
                             time.sleep(1)
                             continue
@@ -218,9 +208,7 @@ class DictationApp:
                     error_msg = str(e)
                     print(f"Unexpected error in recording loop: {error_msg}")
                     # Don't break, just continue
-                    self.root.after(0, lambda: self.gui.status_label.config(
-                        text="Status: Recording...", foreground="red"
-                    ))
+                    self.root.after(0, lambda: self.gui.update_status("Recording...", self.gui.colors['danger']))
                     continue
         
         finally:
