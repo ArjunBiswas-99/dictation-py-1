@@ -64,19 +64,26 @@ class GoogleSpeechRecognizer(ISpeechRecognizer):
             Recognized text or None if recognition fails
         """
         try:
+            # Add show_all=False to get only the best result
             text = self._recognizer.recognize_google(
                 audio_data,
-                language=language_code
+                language=language_code,
+                show_all=False
             )
             return text
         except sr.UnknownValueError:
-            # Speech was unintelligible
+            # Speech was unintelligible or no speech detected
+            print(f"UnknownValueError: Could not understand audio for language {language_code}")
             return None
         except sr.RequestError as e:
             # API was unreachable or unresponsive
-            raise ConnectionError(f"Speech recognition service error: {e}")
+            error_msg = str(e)
+            print(f"RequestError: {error_msg}")
+            raise ConnectionError(f"Speech recognition service error: {error_msg}")
         except Exception as e:
-            raise RuntimeError(f"Recognition error: {e}")
+            error_msg = str(e)
+            print(f"Recognition exception: {type(e).__name__}: {error_msg}")
+            raise RuntimeError(f"Recognition error: {error_msg}")
     
     def is_available(self) -> bool:
         """

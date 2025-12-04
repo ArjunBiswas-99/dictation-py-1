@@ -57,9 +57,9 @@ class DictationApp:
     def _calibrate_microphone(self):
         """Calibrate microphone for ambient noise."""
         try:
-            mic = self.audio_recorder.get_microphone()
-            if isinstance(self.recognizer, GoogleSpeechRecognizer):
-                self.recognizer.adjust_for_ambient_noise(mic, duration=1.0)
+            # Don't calibrate here - let each recording session calibrate itself
+            # This avoids microphone context manager conflicts
+            pass
         except Exception as e:
             print(f"Warning: Could not calibrate microphone: {e}")
     
@@ -68,6 +68,19 @@ class DictationApp:
         if not self.audio_recorder.is_microphone_available():
             self.gui.show_error(
                 "No microphone found. Please connect a microphone and restart the application."
+            )
+            return
+        
+        # Test if microphone can actually be opened
+        success, message = self.audio_recorder.test_microphone()
+        if not success:
+            self.gui.show_error(
+                f"Microphone test failed: {message}\n\n"
+                "Troubleshooting steps:\n"
+                "1. Close all applications using the microphone (Skype, Teams, Zoom, etc.)\n"
+                "2. Check Windows Settings > Privacy > Microphone - ensure access is enabled\n"
+                "3. Check Windows Sound Settings > Input - verify microphone is working\n"
+                "4. Restart the application"
             )
         
         if not self.recognizer.is_available():
@@ -112,40 +125,102 @@ class DictationApp:
         Continuously records and recognizes speech.
         """
         try:
-            mic = self.audio_recorder.get_microphone()
-            
             while not self.stop_recording:
                 try:
-                    # Record audio
+                    # Update status to show we're listening
+                    self.root.after(0, lambda: self.gui.status_label.config(
+                        text="Status: Listening...", foreground="orange"
+                    ))
+                    
+                    print("Waiting for audio input...")
+                    # Record audio - increase timeout to allow longer phrases
                     audio = self.audio_recorder.record_audio(
-                        phrase_time_limit=5.0  # Wait up to 5 seconds for speech
+                        phrase_time_limit=10.0  # Wait up to 10 seconds for speech
                     )
                     
+                    print(f"Audio captured: {audio is not None}")
+                    
                     if audio and not self.stop_recording:
-                        # Recognize speech
-                        text = self.recognizer.recognize(audio, self.current_language)
+                        print(f"Audio duration: {len(audio.frame_data) / audio.sample_rate:.2f} seconds")
+                        print(f"Audio sample rate: {audio.sample_rate} Hz")
                         
-                        if text:
-                            # Update GUI in main thread
-                            self.root.after(0, lambda t=text: self.gui.append_text(t))
-                
-                except ConnectionError as e:
-                    # Network error - show in GUI
-                    self.root.after(0, lambda: self.gui.show_error(
-                        f"Connection error: {str(e)}\nPlease check your internet connection."
-                    ))
-                    break
+                        # Update status to show we're processing
+                        self.root.after(0, lambda: self.gui.status_label.config(
+                            text="Status: Processing...", foreground="blue"
+                        ))
+                        
+                        # Recognize speech
+                        try:
+                            print(f"Recognizing audio with language: {self.current_language}")
+                            text = self.recognizer.recognize(audio, self.current_language)
+                            
+                            print(f"Recognition result: {text}")
+                            
+                            if text:
+                                print(f"Successfully recognized: '{text}' - appending to GUI")
+                                # Update GUI in main thread - use a proper closure
+                                def append_to_gui(t):
+                                    self.gui.append_text(t)
+                                    self.gui.status_label.config(
+                                        text="Status: Recording...", foreground="red"
+                                    )
+                                
+                                self.root.after(0, lambda t=text: append_to_gui(t))
+                            else:
+                                # Recognition returned None (unintelligible speech or no speech detected)
+                                print("WARNING: Recognition returned None - speech may be unintelligible or too quiet")
+                                # Show feedback to user
+                                self.root.after(0, lambda: self.gui.status_label.config(
+                                    text="Status: No speech detected - try speaking louder", foreground="orange"
+                                ))
+                                # Wait a bit before continuing
+                                import time
+                                time.sleep(0.5)
+                        except ConnectionError as conn_err:
+                            # Network error - show in GUI
+                            error_msg = str(conn_err)
+                            print(f"Connection error: {error_msg}")
+                            self.root.after(0, lambda msg=error_msg: self.gui.show_error(
+                                f"Connection error: {msg}\nPlease check your internet connection."
+                            ))
+                            break
+                        except RuntimeError as rec_err:
+                            # Recognition error
+                            error_msg = str(rec_err)
+                            print(f"Recognition error: {error_msg}")
+                            # Don't break on recognition errors, just log and continue
+                            self.root.after(0, lambda: self.gui.status_label.config(
+                                text="Status: Recognition error - try again", foreground="orange"
+                            ))
+                            import time
+                            time.sleep(1)
+                            continue
+                    elif not audio:
+                        # No audio captured (timeout or silence)
+                        print("No audio captured - timeout or silence detected")
+                        # Just continue listening
+                        continue
+                    else:
+                        # stop_recording is True
+                        print("Recording stopped by user")
+                        break
                 
                 except RuntimeError as e:
-                    # Recording error
-                    self.root.after(0, lambda: self.gui.show_error(
-                        f"Recording error: {str(e)}"
+                    # Recording error (microphone issues)
+                    error_msg = str(e)
+                    self.root.after(0, lambda msg=error_msg: self.gui.show_error(
+                        f"Recording error: {msg}"
                     ))
                     break
                 
                 except Exception as e:
                     # Other errors - log but continue
-                    print(f"Recognition error: {e}")
+                    error_msg = str(e)
+                    print(f"Unexpected error in recording loop: {error_msg}")
+                    # Don't break, just continue
+                    self.root.after(0, lambda: self.gui.status_label.config(
+                        text="Status: Recording...", foreground="red"
+                    ))
                     continue
         
         finally:

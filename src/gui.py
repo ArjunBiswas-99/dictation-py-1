@@ -21,9 +21,26 @@ class DictationGUI:
             root: Tkinter root window
         """
         self.root = root
-        self.root.title("Voice to Text Dictation")
-        self.root.geometry("800x600")
+        self.root.title("Voice to Text Dictation - Professional Edition")
+        self.root.geometry("900x700")
         self.root.resizable(True, True)
+        
+        # Professional color scheme
+        self.colors = {
+            'primary': '#2563eb',      # Professional blue
+            'primary_dark': '#1e40af',  # Darker blue
+            'success': '#10b981',       # Green
+            'warning': '#f59e0b',       # Orange
+            'danger': '#ef4444',       # Red
+            'bg_light': '#f8fafc',      # Light gray background
+            'bg_white': '#ffffff',     # White
+            'text_primary': '#1e293b',  # Dark gray text
+            'text_secondary': '#64748b', # Medium gray text
+            'border': '#e2e8f0',       # Light border
+        }
+        
+        # Configure root background
+        self.root.configure(bg=self.colors['bg_light'])
         
         # State
         self.is_recording = False
@@ -31,102 +48,227 @@ class DictationGUI:
         self.on_stop_callback: Optional[Callable] = None
         self.on_language_change_callback: Optional[Callable[[str], None]] = None
         
+        self._setup_styles()
         self._create_widgets()
         self._layout_widgets()
     
+    def _setup_styles(self):
+        """Setup professional ttk styles."""
+        style = ttk.Style()
+        style.theme_use('clam')
+        
+        # Configure button styles
+        style.configure('Primary.TButton',
+                       font=('Segoe UI', 11, 'bold'),
+                       padding=(20, 10),
+                       background=self.colors['primary'],
+                       foreground='white')
+        style.map('Primary.TButton',
+                 background=[('active', self.colors['primary_dark']),
+                           ('disabled', '#94a3b8')])
+        
+        style.configure('Danger.TButton',
+                        font=('Segoe UI', 11, 'bold'),
+                        padding=(20, 10),
+                        background=self.colors['danger'],
+                        foreground='white')
+        style.map('Danger.TButton',
+                 background=[('active', '#dc2626'),
+                           ('disabled', '#94a3b8')])
+        
+        style.configure('Secondary.TButton',
+                        font=('Segoe UI', 10),
+                        padding=(15, 8),
+                        background=self.colors['bg_white'],
+                        foreground=self.colors['text_primary'])
+        
+        # Configure label styles
+        style.configure('Title.TLabel',
+                       font=('Segoe UI', 18, 'bold'),
+                       background=self.colors['bg_light'],
+                       foreground=self.colors['text_primary'])
+        
+        style.configure('Subtitle.TLabel',
+                        font=('Segoe UI', 10),
+                        background=self.colors['bg_light'],
+                        foreground=self.colors['text_secondary'])
+        
+        style.configure('Heading.TLabel',
+                        font=('Segoe UI', 11, 'bold'),
+                        background=self.colors['bg_white'],
+                        foreground=self.colors['text_primary'])
+        
+        # Configure combobox style
+        style.configure('TCombobox',
+                       font=('Segoe UI', 10),
+                       padding=8,
+                       fieldbackground=self.colors['bg_white'])
+    
     def _create_widgets(self):
         """Create all GUI widgets."""
-        # Language selection frame
-        self.language_frame = ttk.Frame(self.root, padding="10")
+        # Header frame with title
+        self.header_frame = tk.Frame(self.root, bg=self.colors['bg_light'], pady=20)
         
-        self.language_label = ttk.Label(
-            self.language_frame,
-            text="Select Language:",
-            font=("Arial", 10, "bold")
+        self.title_label = tk.Label(
+            self.header_frame,
+            text="🎤 Voice to Text Dictation",
+            font=('Segoe UI', 24, 'bold'),
+            bg=self.colors['bg_light'],
+            fg=self.colors['text_primary']
+        )
+        
+        self.subtitle_label = tk.Label(
+            self.header_frame,
+            text="Professional Speech Recognition for Multiple Languages",
+            font=('Segoe UI', 11),
+            bg=self.colors['bg_light'],
+            fg=self.colors['text_secondary']
+        )
+        
+        # Main content frame with white background
+        self.main_frame = tk.Frame(self.root, bg=self.colors['bg_white'], padx=30, pady=25)
+        
+        # Language selection section
+        self.language_section = tk.Frame(self.main_frame, bg=self.colors['bg_white'])
+        
+        self.language_label = tk.Label(
+            self.language_section,
+            text="Language:",
+            font=('Segoe UI', 11, 'bold'),
+            bg=self.colors['bg_white'],
+            fg=self.colors['text_primary']
         )
         
         self.language_var = tk.StringVar(value="en-US")
         self.language_combo = ttk.Combobox(
-            self.language_frame,
+            self.language_section,
             textvariable=self.language_var,
             state="readonly",
-            width=30,
-            font=("Arial", 10)
+            width=35,
+            font=('Segoe UI', 10)
         )
         self.language_combo.bind("<<ComboboxSelected>>", self._on_language_change)
         
-        # Control buttons frame
-        self.control_frame = ttk.Frame(self.root, padding="10")
+        # Control buttons section
+        self.control_section = tk.Frame(self.main_frame, bg=self.colors['bg_white'], pady=15)
         
         self.start_button = ttk.Button(
-            self.control_frame,
-            text="Start Recording",
+            self.control_section,
+            text="▶ Start Recording",
             command=self._on_start_clicked,
-            style="Accent.TButton"
+            style="Primary.TButton"
         )
         
         self.stop_button = ttk.Button(
-            self.control_frame,
-            text="Stop Recording",
+            self.control_section,
+            text="⏹ Stop Recording",
             command=self._on_stop_clicked,
-            state="disabled"
+            state="disabled",
+            style="Danger.TButton"
         )
         
         self.clear_button = ttk.Button(
-            self.control_frame,
-            text="Clear Text",
-            command=self._on_clear_clicked
+            self.control_section,
+            text="🗑 Clear",
+            command=self._on_clear_clicked,
+            style="Secondary.TButton"
         )
         
-        # Status label
-        self.status_label = ttk.Label(
-            self.control_frame,
-            text="Status: Ready",
-            font=("Arial", 9),
-            foreground="green"
+        # Status indicator section
+        self.status_section = tk.Frame(self.main_frame, bg=self.colors['bg_white'], pady=10)
+        
+        self.status_indicator = tk.Label(
+            self.status_section,
+            text="●",
+            font=('Segoe UI', 16),
+            bg=self.colors['bg_white'],
+            fg=self.colors['success']
         )
         
-        # Text area frame
-        self.text_frame = ttk.Frame(self.root, padding="10")
+        self.status_label = tk.Label(
+            self.status_section,
+            text="Ready",
+            font=('Segoe UI', 11),
+            bg=self.colors['bg_white'],
+            fg=self.colors['text_secondary']
+        )
+        
+        # Text area section with label
+        self.text_section = tk.Frame(self.main_frame, bg=self.colors['bg_white'])
+        
+        self.text_label = tk.Label(
+            self.text_section,
+            text="Transcribed Text:",
+            font=('Segoe UI', 11, 'bold'),
+            bg=self.colors['bg_white'],
+            fg=self.colors['text_primary']
+        )
+        
+        self.text_area_frame = tk.Frame(self.text_section, bg=self.colors['border'], padx=2, pady=2)
         
         self.text_area = scrolledtext.ScrolledText(
-            self.text_frame,
+            self.text_area_frame,
             wrap=tk.WORD,
-            font=("Arial", 12),
-            height=20,
-            width=70,
-            state="normal"
+            font=('Segoe UI', 12),
+            height=18,
+            width=80,
+            state="normal",
+            bg=self.colors['bg_white'],
+            fg=self.colors['text_primary'],
+            relief=tk.FLAT,
+            padx=15,
+            pady=15,
+            borderwidth=0,
+            highlightthickness=0
         )
         
-        # Instructions label
-        self.instructions_label = ttk.Label(
-            self.root,
-            text="Click 'Start Recording' and speak into your microphone. Click 'Stop Recording' when done.",
-            font=("Arial", 9),
-            foreground="gray",
-            wraplength=700
+        # Instructions footer
+        self.footer_frame = tk.Frame(self.root, bg=self.colors['bg_light'], pady=15)
+        
+        self.instructions_label = tk.Label(
+            self.footer_frame,
+            text="💡 Tip: Speak clearly into your microphone. The application will transcribe your speech in real-time.",
+            font=('Segoe UI', 9),
+            bg=self.colors['bg_light'],
+            fg=self.colors['text_secondary'],
+            wraplength=800
         )
     
     def _layout_widgets(self):
         """Layout all widgets."""
+        # Header
+        self.header_frame.pack(fill=tk.X)
+        self.title_label.pack()
+        self.subtitle_label.pack(pady=(5, 0))
+        
+        # Main content
+        self.main_frame.pack(fill=tk.BOTH, expand=True, padx=20, pady=10)
+        
         # Language selection
-        self.language_frame.pack(fill=tk.X, padx=10, pady=5)
-        self.language_label.pack(side=tk.LEFT, padx=5)
-        self.language_combo.pack(side=tk.LEFT, padx=5)
+        self.language_section.pack(fill=tk.X, pady=(0, 15))
+        self.language_label.pack(side=tk.LEFT, padx=(0, 10))
+        self.language_combo.pack(side=tk.LEFT, fill=tk.X, expand=True)
         
         # Control buttons
-        self.control_frame.pack(fill=tk.X, padx=10, pady=5)
-        self.start_button.pack(side=tk.LEFT, padx=5)
-        self.stop_button.pack(side=tk.LEFT, padx=5)
-        self.clear_button.pack(side=tk.LEFT, padx=5)
-        self.status_label.pack(side=tk.LEFT, padx=20)
+        self.control_section.pack(fill=tk.X, pady=(0, 10))
+        self.start_button.pack(side=tk.LEFT, padx=(0, 10))
+        self.stop_button.pack(side=tk.LEFT, padx=(0, 10))
+        self.clear_button.pack(side=tk.LEFT, padx=(0, 20))
+        
+        # Status indicator
+        self.status_section.pack(fill=tk.X, pady=(0, 15))
+        self.status_indicator.pack(side=tk.LEFT, padx=(0, 8))
+        self.status_label.pack(side=tk.LEFT)
         
         # Text area
-        self.text_frame.pack(fill=tk.BOTH, expand=True, padx=10, pady=5)
+        self.text_section.pack(fill=tk.BOTH, expand=True)
+        self.text_label.pack(anchor=tk.W, pady=(0, 8))
+        self.text_area_frame.pack(fill=tk.BOTH, expand=True)
         self.text_area.pack(fill=tk.BOTH, expand=True)
         
-        # Instructions
-        self.instructions_label.pack(padx=10, pady=5)
+        # Footer
+        self.footer_frame.pack(fill=tk.X)
+        self.instructions_label.pack()
     
     def set_languages(self, languages: list):
         """
@@ -201,12 +343,14 @@ class DictationGUI:
         if is_recording:
             self.start_button.config(state="disabled")
             self.stop_button.config(state="normal")
-            self.status_label.config(text="Status: Recording...", foreground="red")
+            self.status_indicator.config(fg=self.colors['danger'])
+            self.status_label.config(text="Recording...", fg=self.colors['danger'])
             self.language_combo.config(state="disabled")
         else:
             self.start_button.config(state="normal")
             self.stop_button.config(state="disabled")
-            self.status_label.config(text="Status: Ready", foreground="green")
+            self.status_indicator.config(fg=self.colors['success'])
+            self.status_label.config(text="Ready", fg=self.colors['text_secondary'])
             self.language_combo.config(state="readonly")
     
     def append_text(self, text: str):
